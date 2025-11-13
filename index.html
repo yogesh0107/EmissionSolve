@@ -1,0 +1,735 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BioGas Pro | Professional Biogas & Carbon Calculator</title>
+    <style>
+        :root {
+            --primary: #2e7d32;
+            --primary-light: #60ad5e;
+            --primary-dark: #005005;
+            --secondary: #ff9800;
+            --text-dark: #333;
+            --text-light: #666;
+            --bg-light: #f8f9fa;
+            --white: #ffffff;
+            --shadow: 0 4px 12px rgba(0,0,0,0.08);
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: var(--bg-light);
+            color: var(--text-dark);
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        header {
+            background-color: var(--white);
+            box-shadow: var(--shadow);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .logo-icon {
+            color: var(--primary);
+            font-size: 28px;
+        }
+        
+        .logo-text {
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--primary);
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 30px;
+        }
+        
+        nav a {
+            text-decoration: none;
+            color: var(--text-dark);
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+        
+        nav a:hover {
+            color: var(--primary);
+        }
+        
+        .hero {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+            color: var(--white);
+            padding: 80px 0;
+            text-align: center;
+        }
+        
+        .hero h1 {
+            font-size: 42px;
+            margin-bottom: 20px;
+        }
+        
+        .hero p {
+            font-size: 18px;
+            max-width: 700px;
+            margin: 0 auto 30px;
+        }
+        
+        .btn {
+            display: inline-block;
+            background-color: var(--secondary);
+            color: var(--white);
+            padding: 12px 28px;
+            border-radius: 4px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s;
+            border: none;
+            cursor: pointer;
+        }
+        
+        .btn:hover {
+            background-color: #e68900;
+            transform: translateY(-2px);
+        }
+        
+        .calculator-section {
+            padding: 80px 0;
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+        
+        .section-title h2 {
+            font-size: 36px;
+            color: var(--primary);
+            margin-bottom: 15px;
+        }
+        
+        .section-title p {
+            color: var(--text-light);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        
+        .calculator-container {
+            background-color: var(--white);
+            border-radius: 8px;
+            box-shadow: var(--shadow);
+            overflow: hidden;
+        }
+        
+        .calculator-tabs {
+            display: flex;
+            background-color: var(--primary);
+        }
+        
+        .tab {
+            padding: 15px 30px;
+            color: var(--white);
+            cursor: pointer;
+            font-weight: 500;
+            transition: background-color 0.3s;
+        }
+        
+        .tab.active {
+            background-color: var(--primary-light);
+        }
+        
+        .tab:hover:not(.active) {
+            background-color: var(--primary-dark);
+        }
+        
+        .calculator-content {
+            padding: 40px;
+        }
+        
+        .tab-content {
+            display: none;
+        }
+        
+        .tab-content.active {
+            display: block;
+        }
+        
+        .input-group {
+            margin-bottom: 25px;
+        }
+        
+        .input-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+            color: var(--text-dark);
+        }
+        
+        .input-group input, .input-group select {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 16px;
+            transition: border-color 0.3s;
+        }
+        
+        .input-group input:focus, .input-group select:focus {
+            border-color: var(--primary);
+            outline: none;
+        }
+        
+        .form-row {
+            display: flex;
+            gap: 20px;
+        }
+        
+        .form-row .input-group {
+            flex: 1;
+        }
+        
+        .results {
+            background-color: #f0f7f0;
+            border-radius: 8px;
+            padding: 25px;
+            margin-top: 30px;
+        }
+        
+        .results h3 {
+            color: var(--primary);
+            margin-bottom: 15px;
+        }
+        
+        .result-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 10px 0;
+            border-bottom: 1px solid #e0e0e0;
+        }
+        
+        .result-item:last-child {
+            border-bottom: none;
+        }
+        
+        .result-label {
+            font-weight: 500;
+        }
+        
+        .result-value {
+            font-weight: 600;
+            color: var(--primary);
+        }
+        
+        .info-section {
+            padding: 80px 0;
+            background-color: var(--white);
+        }
+        
+        .info-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+        
+        .info-card {
+            background-color: var(--bg-light);
+            border-radius: 8px;
+            padding: 30px;
+            box-shadow: var(--shadow);
+            transition: transform 0.3s;
+        }
+        
+        .info-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .info-card h3 {
+            color: var(--primary);
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .info-card-icon {
+            color: var(--primary);
+            font-size: 24px;
+        }
+        
+        footer {
+            background-color: var(--primary-dark);
+            color: var(--white);
+            padding: 60px 0 30px;
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+        
+        .footer-column h3 {
+            margin-bottom: 20px;
+            font-size: 18px;
+        }
+        
+        .footer-column ul {
+            list-style: none;
+        }
+        
+        .footer-column ul li {
+            margin-bottom: 10px;
+        }
+        
+        .footer-column a {
+            color: #ccc;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        
+        .footer-column a:hover {
+            color: var(--white);
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            color: #ccc;
+            font-size: 14px;
+        }
+        
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                gap: 15px;
+            }
+            
+            nav ul {
+                gap: 15px;
+            }
+            
+            .hero h1 {
+                font-size: 32px;
+            }
+            
+            .form-row {
+                flex-direction: column;
+                gap: 0;
+            }
+            
+            .calculator-tabs {
+                flex-wrap: wrap;
+            }
+            
+            .tab {
+                flex: 1;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <div class="logo-icon">🌱</div>
+                    <div class="logo-text">BioGas Pro</div>
+                </div>
+                <nav>
+                    <ul>
+                        <li><a href="#calculator">Calculator</a></li>
+                        <li><a href="#info">Information</a></li>
+                        <li><a href="#about">About</a></li>
+                        <li><a href="#contact">Contact</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </header>
+    
+    <section class="hero">
+        <div class="container">
+            <h1>Professional Biogas & Carbon Calculator</h1>
+            <p>Accurately calculate biogas production, carbon emissions, and air requirements for your renewable energy projects with our advanced calculation tools.</p>
+            <a href="#calculator" class="btn">Get Started</a>
+        </div>
+    </section>
+    
+    <section id="calculator" class="calculator-section">
+        <div class="container">
+            <div class="section-title">
+                <h2>Biogas & Carbon Calculator</h2>
+                <p>Select a calculation type and input your parameters to get accurate results</p>
+            </div>
+            
+            <div class="calculator-container">
+                <div class="calculator-tabs">
+                    <div class="tab active" data-tab="biogas">Biogas Production</div>
+                    <div class="tab" data-tab="carbon">Carbon Emissions</div>
+                    <div class="tab" data-tab="air">Air Requirements</div>
+                </div>
+                
+                <div class="calculator-content">
+                    <!-- Biogas Calculator -->
+                    <div id="biogas-tab" class="tab-content active">
+                        <form id="biogas-form">
+                            <div class="form-row">
+                                <div class="input-group">
+                                    <label for="feedstock-type">Feedstock Type</label>
+                                    <select id="feedstock-type">
+                                        <option value="agricultural">Agricultural Waste</option>
+                                        <option value="food">Food Waste</option>
+                                        <option value="manure">Animal Manure</option>
+                                        <option value="sewage">Sewage Sludge</option>
+                                        <option value="energy-crops">Energy Crops</option>
+                                    </select>
+                                </div>
+                                <div class="input-group">
+                                    <label for="feedstock-amount">Feedstock Amount (kg/day)</label>
+                                    <input type="number" id="feedstock-amount" value="1000" min="1">
+                                </div>
+                            </div>
+                            
+                            <div class="form-row">
+                                <div class="input-group">
+                                    <label for="retention-time">Hydraulic Retention Time (days)</label>
+                                    <input type="number" id="retention-time" value="30" min="1">
+                                </div>
+                                <div class="input-group">
+                                    <label for="digester-volume">Digester Volume (m³)</label>
+                                    <input type="number" id="digester-volume" value="50" min="1">
+                                </div>
+                            </div>
+                            
+                            <div class="form-row">
+                                <div class="input-group">
+                                    <label for="temperature">Temperature (°C)</label>
+                                    <input type="number" id="temperature" value="35" min="10" max="60">
+                                </div>
+                                <div class="input-group">
+                                    <label for="methane-content">Expected Methane Content (%)</label>
+                                    <input type="number" id="methane-content" value="60" min="40" max="80">
+                                </div>
+                            </div>
+                            
+                            <button type="button" id="calculate-biogas" class="btn">Calculate Biogas Production</button>
+                        </form>
+                        
+                        <div class="results" id="biogas-results" style="display: none;">
+                            <h3>Biogas Production Results</h3>
+                            <div class="result-item">
+                                <span class="result-label">Daily Biogas Production:</span>
+                                <span class="result-value" id="daily-biogas">0 m³/day</span>
+                            </div>
+                            <div class="result-item">
+                                <span class="result-label">Methane Production:</span>
+                                <span class="result-value" id="methane-production">0 m³/day</span>
+                            </div>
+                            <div class="result-item">
+                                <span class="result-label">Energy Potential:</span>
+                                <span class="result-value" id="energy-potential">0 kWh/day</span>
+                            </div>
+                            <div class="result-item">
+                                <span class="result-label">Digester Loading Rate:</span>
+                                <span class="result-value" id="loading-rate">0 kg VS/m³/day</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Carbon Calculator -->
+                    <div id="carbon-tab" class="tab-content">
+                        <form id="carbon-form">
+                            <div class="form-row">
+                                <div class="input-group">
+                                    <label for="fuel-type">Fuel Type</label>
+                                    <select id="fuel-type">
+                                        <option value="natural-gas">Natural Gas</option>
+                                        <option value="diesel">Diesel</option>
+                                        <option value="coal">Coal</option>
+                                        <option value="biogas">Biogas</option>
+                                        <option value="biomass">Biomass</option>
+                                    </select>
+                                </div>
+                                <div class="input-group">
+                                    <label for="fuel-consumption">Fuel Consumption (units/day)</label>
+                                    <input type="number" id="fuel-consumption" value="100" min="1">
+                                </div>
+                            </div>
+                            
+                            <div class="form-row">
+                                <div class="input-group">
+                                    <label for="conversion-factor">Conversion Factor</label>
+                                    <input type="number" id="conversion-factor" value="2.5" step="0.1">
+                                </div>
+                                <div class="input-group">
+                                    <label for="efficiency">System Efficiency (%)</label>
+                                    <input type="number" id="efficiency" value="85" min="1" max="100">
+                                </div>
+                            </div>
+                            
+                            <button type="button" id="calculate-carbon" class="btn">Calculate Carbon Emissions</button>
+                        </form>
+                        
+                        <div class="results" id="carbon-results" style="display: none;">
+                            <h3>Carbon Emissions Results</h3>
+                            <div class="result-item">
+                                <span class="result-label">CO₂ Emissions:</span>
+                                <span class="result-value" id="co2-emissions">0 kg/day</span>
+                            </div>
+                            <div class="result-item">
+                                <span class="result-label">CO₂ Equivalent:</span>
+                                <span class="result-value" id="co2-equivalent">0 kg CO₂e/day</span>
+                            </div>
+                            <div class="result-item">
+                                <span class="result-label">Carbon Intensity:</span>
+                                <span class="result-value" id="carbon-intensity">0 kg CO₂/kWh</span>
+                            </div>
+                            <div class="result-item">
+                                <span class="result-label">Annual Emissions:</span>
+                                <span class="result-value" id="annual-emissions">0 tons/year</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Air Requirements Calculator -->
+                    <div id="air-tab" class="tab-content">
+                        <form id="air-form">
+                            <div class="form-row">
+                                <div class="input-group">
+                                    <label for="biogas-flow">Biogas Flow Rate (m³/h)</label>
+                                    <input type="number" id="biogas-flow" value="10" min="1">
+                                </div>
+                                <div class="input-group">
+                                    <label for="methane-concentration">Methane Concentration (%)</label>
+                                    <input type="number" id="methane-concentration" value="60" min="40" max="80">
+                                </div>
+                            </div>
+                            
+                            <div class="form-row">
+                                <div class="input-group">
+                                    <label for="oxygen-demand">Oxygen Demand (g O₂/g CH₄)</label>
+                                    <input type="number" id="oxygen-demand" value="4" step="0.1">
+                                </div>
+                                <div class="input-group">
+                                    <label for="air-oxygen">Oxygen in Air (%)</label>
+                                    <input type="number" id="air-oxygen" value="21" min="1" max="100">
+                                </div>
+                            </div>
+                            
+                            <div class="form-row">
+                                <div class="input-group">
+                                    <label for="safety-factor">Safety Factor</label>
+                                    <input type="number" id="safety-factor" value="1.2" step="0.1">
+                                </div>
+                            </div>
+                            
+                            <button type="button" id="calculate-air" class="btn">Calculate Air Requirements</button>
+                        </form>
+                        
+                        <div class="results" id="air-results" style="display: none;">
+                            <h3>Air Requirements Results</h3>
+                            <div class="result-item">
+                                <span class="result-label">Theoretical Air Requirement:</span>
+                                <span class="result-value" id="theoretical-air">0 m³/h</span>
+                            </div>
+                            <div class="result-item">
+                                <span class="result-label">Actual Air Requirement:</span>
+                                <span class="result-value" id="actual-air">0 m³/h</span>
+                            </div>
+                            <div class="result-item">
+                                <span class="result-label">Oxygen Requirement:</span>
+                                <span class="result-value" id="oxygen-requirement">0 kg/h</span>
+                            </div>
+                            <div class="result-item">
+                                <span class="result-label">Blower Capacity:</span>
+                                <span class="result-value" id="blower-capacity">0 m³/h</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <section id="info" class="info-section">
+        <div class="container">
+            <div class="section-title">
+                <h2>Biogas & Carbon Information</h2>
+                <p>Learn more about biogas production, carbon emissions, and sustainable energy solutions</p>
+            </div>
+            
+            <div class="info-cards">
+                <div class="info-card">
+                    <h3><span class="info-card-icon">🌿</span> Biogas Production</h3>
+                    <p>Biogas is produced through anaerobic digestion of organic materials. The process converts biomass into methane-rich gas that can be used for heating, electricity generation, or as vehicle fuel.</p>
+                </div>
+                
+                <div class="info-card">
+                    <h3><span class="info-card-icon">📊</span> Carbon Calculations</h3>
+                    <p>Accurate carbon emission calculations help organizations understand their environmental impact and develop strategies for reduction through renewable energy adoption and efficiency improvements.</p>
+                </div>
+                
+                <div class="info-card">
+                    <h3><span class="info-card-icon">💨</span> Air Requirements</h3>
+                    <p>Proper air supply is crucial for biogas combustion and treatment processes. Calculating precise air requirements ensures efficient operation and compliance with environmental regulations.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>BioGas Pro</h3>
+                    <p>Professional tools for biogas, carbon, and air calculations to support your renewable energy projects.</p>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="#calculator">Calculator</a></li>
+                        <li><a href="#info">Information</a></li>
+                        <li><a href="#about">About Us</a></li>
+                        <li><a href="#contact">Contact</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Resources</h3>
+                    <ul>
+                        <li><a href="#">Documentation</a></li>
+                        <li><a href="#">Case Studies</a></li>
+                        <li><a href="#">Industry Standards</a></li>
+                        <li><a href="#">Research Papers</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Contact Us</h3>
+                    <ul>
+                        <li>Email: info@biogaspro.com</li>
+                        <li>Phone: +1 (555) 123-4567</li>
+                        <li>Address: 123 Energy Street, Green City</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                <p>&copy; 2023 BioGas Pro. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+    
+    <script>
+        // Tab functionality
+        document.querySelectorAll('.tab').forEach(tab => {
+            tab.addEventListener('click', () => {
+                // Remove active class from all tabs and contents
+                document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+                document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+                
+                // Add active class to clicked tab and corresponding content
+                tab.classList.add('active');
+                const tabId = tab.getAttribute('data-tab');
+                document.getElementById(`${tabId}-tab`).classList.add('active');
+            });
+        });
+        
+        // Biogas calculation
+        document.getElementById('calculate-biogas').addEventListener('click', () => {
+            const feedstockAmount = parseFloat(document.getElementById('feedstock-amount').value);
+            const methaneContent = parseFloat(document.getElementById('methane-content').value) / 100;
+            
+            // Simplified calculation (in a real application, this would be more complex)
+            const biogasYield = 0.3; // m³/kg (typical value)
+            const dailyBiogas = feedstockAmount * biogasYield;
+            const methaneProduction = dailyBiogas * methaneContent;
+            const energyPotential = methaneProduction * 10; // kWh/m³ (typical value)
+            const loadingRate = feedstockAmount / parseFloat(document.getElementById('digester-volume').value);
+            
+            document.getElementById('daily-biogas').textContent = `${dailyBiogas.toFixed(2)} m³/day`;
+            document.getElementById('methane-production').textContent = `${methaneProduction.toFixed(2)} m³/day`;
+            document.getElementById('energy-potential').textContent = `${energyPotential.toFixed(2)} kWh/day`;
+            document.getElementById('loading-rate').textContent = `${loadingRate.toFixed(2)} kg VS/m³/day`;
+            
+            document.getElementById('biogas-results').style.display = 'block';
+        });
+        
+        // Carbon calculation
+        document.getElementById('calculate-carbon').addEventListener('click', () => {
+            const fuelConsumption = parseFloat(document.getElementById('fuel-consumption').value);
+            const conversionFactor = parseFloat(document.getElementById('conversion-factor').value);
+            const efficiency = parseFloat(document.getElementById('efficiency').value) / 100;
+            
+            // Simplified calculation
+            const co2Emissions = fuelConsumption * conversionFactor;
+            const co2Equivalent = co2Emissions * 1; // Assuming no other GHGs for simplicity
+            const carbonIntensity = co2Emissions / (fuelConsumption * 10 * efficiency); // Simplified energy calculation
+            const annualEmissions = co2Emissions * 365 / 1000; // Convert to tons
+            
+            document.getElementById('co2-emissions').textContent = `${co2Emissions.toFixed(2)} kg/day`;
+            document.getElementById('co2-equivalent').textContent = `${co2Equivalent.toFixed(2)} kg CO₂e/day`;
+            document.getElementById('carbon-intensity').textContent = `${carbonIntensity.toFixed(2)} kg CO₂/kWh`;
+            document.getElementById('annual-emissions').textContent = `${annualEmissions.toFixed(2)} tons/year`;
+            
+            document.getElementById('carbon-results').style.display = 'block';
+        });
+        
+        // Air requirements calculation
+        document.getElementById('calculate-air').addEventListener('click', () => {
+            const biogasFlow = parseFloat(document.getElementById('biogas-flow').value);
+            const methaneConcentration = parseFloat(document.getElementById('methane-concentration').value) / 100;
+            const oxygenDemand = parseFloat(document.getElementById('oxygen-demand').value);
+            const airOxygen = parseFloat(document.getElementById('air-oxygen').value) / 100;
+            const safetyFactor = parseFloat(document.getElementById('safety-factor').value);
+            
+            // Simplified calculation
+            const methaneFlow = biogasFlow * methaneConcentration;
+            const oxygenRequired = methaneFlow * oxygenDemand * 1.43; // Conversion factor
+            const theoreticalAir = oxygenRequired / airOxygen;
+            const actualAir = theoreticalAir * safetyFactor;
+            const blowerCapacity = actualAir * 1.1; // Additional margin for blower
+            
+            document.getElementById('theoretical-air').textContent = `${theoreticalAir.toFixed(2)} m³/h`;
+            document.getElementById('actual-air').textContent = `${actualAir.toFixed(2)} m³/h`;
+            document.getElementById('oxygen-requirement').textContent = `${oxygenRequired.toFixed(2)} kg/h`;
+            document.getElementById('blower-capacity').textContent = `${blowerCapacity.toFixed(2)} m³/h`;
+            
+            document.getElementById('air-results').style.display = 'block';
+        });
+    </script>
+</body>
+</html>
